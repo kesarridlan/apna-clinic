@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apna Clinic — Appointments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+
+<div class="pulse-bar" aria-hidden="true">
+  <svg viewBox="0 0 600 40" preserveAspectRatio="none">
+    <polyline points="0,20 140,20 160,6 180,34 200,20 600,20" />
+  </svg>
+</div>
+ 
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">＋</span>
+    <span class="brand-name"> Apna Clinic</span>
+  </div>
+  <p class="tagline">Appointments, kept simple.</p>
+</header>
+<main id="app">
+ 
+  <section id="view-role" class="view view-active">
+    <h1>Who's booking today?</h1>
+    <div class="role-grid">
+      <button class="role-card" data-role="patient">
+        <span class="role-index">01</span>
+        <span class="role-title">Patient</span>
+        <span class="role-desc">Book a slot or check what you already have on the calendar.</span>
+      </button>
+      <button class="role-card" data-role="doctor">
+        <span class="role-index">02</span>
+        <span class="role-title">Doctor</span>
+        <span class="role-desc">See today's list or clear a slot you can no longer keep.</span>
+      </button>
+    </div>
+  </section>
+ 
+  <section id="view-patient-menu" class="view">
+    <button class="back-link" data-back="role">← Start over</button>
+    <h1>Patient desk</h1>
+    <div class="role-grid">
+      <button class="role-card" data-goto="book">
+        <span class="role-index">01</span>
+        <span class="role-title">Book an appointment</span>
+        <span class="role-desc">Pick a doctor and a time slot.</span>
+      </button>
+      <button class="role-card" data-goto="my-bookings">
+        <span class="role-index">02</span>
+        <span class="role-title">View my bookings</span>
+        <span class="role-desc">Look up everything under your name.</span>
+      </button>
+    </div>
+  </section>
+ 
+  <section id="view-book" class="view">
+    <button class="back-link" data-back="patient-menu">← Patient desk</button>
+    <h1>Book an appointment</h1>
+    <form id="form-book" class="form-card" novalidate>
+      <label>Your name
+        <input type="text" name="patient_name" placeholder="e.g. Asha Rao" required>
+      </label>
+      <label>Doctor's name
+        <input type="text" name="doctor_name" placeholder="e.g. Mehta" required>
+      </label>
+      <label>Time slot
+        <input type="text" name="time_slot" placeholder="e.g. 10 AM" required>
+      </label>
+      <button type="submit" class="btn-primary">Book slot</button>
+      <p class="form-status" id="book-status" role="status"></p>
+    </form>
+  </section>
+ 
+  <section id="view-my-bookings" class="view">
+    <button class="back-link" data-back="patient-menu">← Patient desk</button>
+    <h1>Your bookings</h1>
+    <form id="form-lookup-patient" class="form-card form-inline" novalidate>
+      <label>Your name
+        <input type="text" name="patient_name" placeholder="e.g. Asha Rao" required>
+      </label>
+      <button type="submit" class="btn-primary">Look up</button>
+    </form>
+    <div id="patient-results" class="results"></div>
+  </section>
+ 
+  <section id="view-doctor-login" class="view">
+    <button class="back-link" data-back="role">← Start over</button>
+    <h1>Welcome, doctor</h1>
+    <form id="form-doctor-login" class="form-card" novalidate>
+      <label>Your name
+        <input type="text" name="doctor_name" placeholder="e.g. Mehta" required>
+      </label>
+      <button type="submit" class="btn-primary">Continue</button>
+    </form>
+  </section>
+ 
+  <section id="view-doctor-menu" class="view">
+    <button class="back-link" data-back="role">← Start over</button>
+    <h1 id="doctor-menu-heading">Dr. —</h1>
+    <div class="role-grid">
+      <button class="role-card" data-goto="schedule">
+        <span class="role-index">01</span>
+        <span class="role-title">Today's schedule</span>
+        <span class="role-desc">Everyone booked in under your name.</span>
+      </button>
+      <button class="role-card" data-goto="cancel">
+        <span class="role-index">02</span>
+        <span class="role-title">Cancel a slot</span>
+        <span class="role-desc">Free up a time you can't make.</span>
+      </button>
+    </div>
+  </section>
+ 
+  <section id="view-schedule" class="view">
+    <button class="back-link" data-back="doctor-menu">← Doctor menu</button>
+    <h1 id="schedule-heading">Schedule</h1>
+    <div id="schedule-results" class="results"></div>
+  </section>
+ 
+  <section id="view-cancel" class="view">
+    <button class="back-link" data-back="doctor-menu">← Doctor menu</button>
+    <h1>Cancel a slot</h1>
+    <form id="form-cancel" class="form-card form-inline" novalidate>
+      <label>Time slot
+        <input type="text" name="time_slot" placeholder="e.g. 10 AM" required>
+      </label>
+      <button type="submit" class="btn-primary">Cancel slot</button>
+    </form>
+    <p class="form-status" id="cancel-status" role="status"></p>
+  </section>
+ 
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

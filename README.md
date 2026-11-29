@@ -1,2 +1,2 @@
 # apna-clinic
-A hospital appointment bookin application 
+A hospital appointment booking application 
